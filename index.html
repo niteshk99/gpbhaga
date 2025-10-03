@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Government Polytechnic Bhaga, Dhanbad — Neon Nova</title>
+  <meta name="description" content="Government Polytechnic Bhaga — Futuristic, detailed college website template for showcase, admissions, events, and admin." />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05060a;--card:rgba(255,255,255,0.03);--muted:rgba(255,255,255,0.6);--accent1:#78fff3;--accent2:#7b7bff;--accent3:#ff6bcb;--glass:rgba(255,255,255,0.03);--card-border:rgba(255,255,255,0.06);--maxw:1200px}
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:radial-gradient(1200px 600px at 10% 10%, rgba(123,123,255,0.06), transparent),radial-gradient(1000px 500px at 90% 90%, rgba(255,107,203,0.04), transparent),var(--bg);color:#eaf3fb;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+    header{position:relative;z-index:5;max-width:var(--maxw);margin:28px auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:12px}.logo .mark{width:62px;height:62px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;box-shadow:0 8px 40px rgba(123,123,255,0.08);font-weight:900;color:#04111a;font-family:'Orbitron'}
+    .logo h1{font-size:16px;margin:0}.logo p{margin:0;font-size:12px;color:var(--muted)}
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:700}
+    nav a:hover{color:white;background:linear-gradient(90deg,rgba(255,255,255,0.03),transparent)}
+
+    .container{max-width:var(--maxw);margin:18px auto;padding:24px;position:relative;z-index:3}
+    .hero{display:grid;grid-template-columns:1fr 440px;gap:28px;align-items:center;padding:28px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid var(--card-border);box-shadow:0 12px 60px rgba(2,6,23,0.6)}
+    .hero-left h2{font-family:'Orbitron',sans-serif;font-size:40px;margin:0 0 12px;letter-spacing:0.6px}
+    .hero-left p{color:var(--muted);margin:0 0 16px;line-height:1.6}
+    .cta-row{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#052126;font-weight:800;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(123,123,255,0.12)}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:14px;border:1px solid var(--card-border)}
+    .status{display:flex;gap:12px;align-items:center}.status .dot{width:12px;height:12px;border-radius:50%;background:var(--accent1);box-shadow:0 0 20px var(--accent1)}
+    .small{font-size:13px;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
+    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid var(--card-border);backdrop-filter:blur(6px)}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent2),var(--accent3))}
+    .event{position:relative;padding:14px;margin-bottom:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent)}
+    .event .time{font-weight:800;font-family:'Orbitron',sans-serif;font-size:12px;color:var(--accent1)}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+    .thumb{height:120px;border-radius:10px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    footer{margin-top:36px;padding:20px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    .hero-meta{display:flex;gap:12px;align-items:center}
+    .pill{padding:8px 10px;border-radius:999px;font-weight:700;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.02)}
+
+    .typewriter{font-family:'Orbitron',sans-serif;color:var(--accent1);font-weight:700}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr;}.hero-right{order:2}.container{padding:16px}}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(2,6,23,0.6),rgba(2,6,23,0.6));z-index:40;padding:20px}
+    .modal-card{width:100%;max-width:760px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+
+    /* nice table */
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    table th,table td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+
+    .notice{background:linear-gradient(90deg,rgba(255,255,255,0.01),transparent);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <header>
+    <div class="logo">
+      <div class="mark">GP</div>
+      <div>
+        <h1>Government Polytechnic Bhaga</h1>
+        <p>Bhaga, Dhanbad — Diploma in Mining, Computer & Food Technology</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#events">Events</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#contact" class="pill">Contact</a>
+      <a href="#" onclick="openAdmin(event)" style="color:var(--muted);">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <h2>Government Polytechnic Bhaga, Dhanbad</h2>
+        <p class="muted">Established 1905 — One of the oldest institutes with legacy in Mining education. Now reimagined with modern labs, strong industry ties and student centric programs.</p>
+
+        <div class="cta-row">
+          <button class="btn" onclick="scrollToSection('admissions')">Apply / Admissions</button>
+          <button class="btn ghost" onclick="scrollToSection('courses')">View Courses</button>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">
+          <div style="display:flex;gap:10px;align-items:center"><div class="status"><div class="dot"></div></div><div>Campus Live • <strong>Placement Season Active</strong></div></div>
+        </div>
+
+        <div style="margin-top:18px" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Next Major Event</div>
+              <div style="font-weight:800">Tech & Mining Expo 2026</div>
+              <div class="muted" style="font-size:13px">Workshops • Industry Talks • Student Projects</div>
+            </div>
+            <div style="text-align:right;color:var(--muted)">Mar 14, 2026</div>
+          </div>
+        </div>
+
+        <!-- Quick facts -->
+        <div class="grid" style="margin-top:18px">
+          <div class="card"><h3>Established</h3><p class="muted">1905 (Mining institute origins)</p></div>
+          <div class="card"><h3>Affiliation</h3><p class="muted">State Board of Technical Education, Jharkhand</p></div>
+          <div class="card"><h3>Hostels</h3><p class="muted">Boys & Girls • On-campus</p></div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div class="small">Principal In‑Charge</div>
+            <div style="font-weight:800">Dr. Kanhaiya Lal</div>
+            <div class="muted" style="font-size:13px">(Ph.D., Mining Eng.)</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Students</div>
+            <div style="font-weight:800;font-family:'Orbitron'">~1,200</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800">Admissions Open — 2026</div>
+          <div class="muted">Diploma programs • Apply via JCECEB counselling / institute quota where applicable</div>
+          <div style="margin-top:10px;display:flex;gap:8px"><button class="btn" onclick="scrollToSection('admissions')">How to Apply</button><button class="btn ghost" onclick="openModal('noticeModal')">Download Prospectus</button></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div style="font-weight:800">Contact</div>
+          <div class="muted">Phone: (0326) 2461733<br>Email: <a href="mailto:gpbhaga@gmail.com" style="color:var(--accent1)">gpbhaga@gmail.com</a></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:28px">
+      <div style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:300px">
+          <h2 style="font-family:'Orbitron'">About the Institute</h2>
+          <p class="muted">Government Polytechnic Bhaga, located at BIT Sindri Campus, Motinagar, Dhanbad is a heritage institute with a strong legacy in Mining education. Over time it has expanded to include Computer Engineering and Food Technology diplomas. The institute focuses on hands-on learning, industry internships (Coal India partnerships) and employable skills.</p>
+
+          <h3 style="margin-top:18px">Mission & Vision</h3>
+          <p class="muted">To impart practical technical education, foster innovation and prepare skilled technicians and professionals for industry and society.</p>
+        </div>
+
+        <div style="width:360px;min-width:220px">
+          <div class="card">
+            <div style="font-weight:800">Principal's Message</div>
+            <div class="muted" style="margin-top:8px">"Welcome to Government Polytechnic Bhaga — a place where tradition meets technology. Our students get access to practical labs, industry projects and mentorship. We are committed to continuous improvement and creating career-ready graduates." — Dr. Kanhaiya Lal</div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <div style="font-weight:800">Quick Links</div>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li><a href="#admissions" style="color:var(--accent1)">Admissions</a></li>
+              <li><a href="#courses" style="color:var(--accent1)">Courses & Syllabus</a></li>
+              <li><a href="#events" style="color:var(--accent1)">Events & Notices</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" style="margin-top:28px">
+      <h2 style="font-family:'Orbitron'">Courses Offered</h2>
+      <p class="muted">Diploma programs (3 years / 6 semesters) — intake and eligibility summary.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h3>Mining Engineering</h3>
+          <p class="muted"><strong>Duration:</strong> 3 years (6 semesters) • <strong>Intake:</strong> 70 approx • <strong>Eligibility:</strong> 10th pass with Science/Maths per state norms.</p>
+          <details style="margin-top:8px;color:var(--muted)"><summary style="cursor:pointer;font-weight:700">Key subjects</summary>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)"><li>Mining Practices</li><li>Mine Surveying</li><li>Rock Mechanics</li><li>Mine Ventilation</li></ul>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>Computer Engineering</h3>
+          <p class="muted"><strong>Duration:</strong> 3 years • <strong>Intake:</strong> 60 approx • <strong>Eligibility:</strong> 10th/12th as per admission rules.</p>
+          <details style="margin-top:8px;color:var(--muted)"><summary style="cursor:pointer;font-weight:700">Key subjects</summary>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)"><li>Programming (Python, C)</li><li>Data Structures</li><li>Computer Networks</li><li>DBMS & Web Tech</li></ul>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>Food Technology</h3>
+          <p class="muted"><strong>Duration:</strong> 3 years • <strong>Intake:</strong> 60 approx • <strong>Eligibility:</strong> 10th pass with Science preferred.</p>
+          <details style="margin-top:8px;color:var(--muted)"><summary style="cursor:pointer;font-weight:700">Key subjects</summary>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)"><li>Food Science & Chemistry</li><li>Processing Techniques</li><li>Quality Control</li><li>Food Microbiology</li></ul>
+          </details>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="card">
+        <h3>Training & Placements</h3>
+        <p class="muted">Strong industry links with local mines and manufacturing units. Regular campus drives, internships and skill workshops are organized. Placement cell provides soft-skills and interview training.</p>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section id="admissions" style="margin-top:28px">
+      <h2 style="font-family:'Orbitron'">Admissions & How to Apply</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <div class="card">
+            <h3>Process</h3>
+            <ol style="color:var(--muted)">
+              <li>Apply via JCECEB / State board counseling portal (link in quick links).</li>
+              <li>Upload required documents (marksheet, DOB, domicile).</li>
+              <li>Seat allocation via merit / institute quota where applicable.</li>
+              <li>Report to institute, pay fees and complete enrollment.</li>
+            </ol>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Eligibility & Fee</h3>
+            <p class="muted">Minimum eligibility generally 10th pass with required subjects per government rules. Annual fee is nominal (check prospectus). Scholarships available for reserved categories.</p>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Important Dates</h3>
+            <div class="timeline">
+              <div class="event"><div class="time">May 10, 2026</div><div style="font-weight:800">Admission Portal Opens</div><div class="muted">Apply online via JCECEB</div></div>
+              <div class="event"><div class="time">Jun 20, 2026</div><div style="font-weight:800">Counseling Round 1</div><div class="muted">Seat allotment & document verification</div></div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>Download</h3>
+            <p class="muted">Prospectus, Mandatory Disclosure & Syllabus (PDF)</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+              <a class="btn" href="https://www.gpbhaga.com/wp-content/uploads/2024/01/manadatory_disclosure_2023.pdf" target="_blank">Mandatory Disclosure (PDF)</a>
+              <a class="btn ghost" href="https://www.gpbhaga.com/wp-content/uploads/2024/01/prospectus.pdf" target="_blank">Prospectus (placeholder)</a>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Quick Apply</h3>
+            <form id="applyForm" onsubmit="handleApply(event)">
+              <input id="appName" placeholder="Full name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;margin-bottom:8px">
+              <select id="appCourse" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;margin-bottom:8px">
+                <option value="Mining">Mining Engineering</option>
+                <option value="Computer">Computer Engineering</option>
+                <option value="Food">Food Technology</option>
+              </select>
+              <div style="display:flex;gap:8px"><button class="btn" type="submit">Submit</button><button class="btn ghost" type="button" onclick="openModal('helpModal')">Help</button></div>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- EVENTS & NOTICES -->
+    <section id="events" style="margin-top:28px">
+      <h2 style="font-family:'Orbitron'">Events & Notices</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <div class="notice">
+            <strong>Admission Notice 2026:</strong> Applications open. Please follow JCECEB portal for counseling schedules and fee details.
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="event">
+              <div class="time">Mar 14, 2026</div>
+              <div style="font-weight:800">Tech & Mining Expo 2026</div>
+              <div class="muted">Register your team for project demo & hackathon.</div>
+              <div style="margin-top:8px"><button class="btn" onclick="openModal('eventReg')">Register Team</button></div>
+            </div>
+
+            <div class="event">
+              <div class="time">Nov 02, 2025</div>
+              <div style="font-weight:800">Cybersecurity Workshop</div>
+              <div class="muted">Hands-on CTF and labs for students.</div>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>Recent Notices</h3>
+            <ul style="color:var(--muted);margin:8px 0 0 18px">
+              <li>Semester Exam Timetable released (PDF)</li>
+              <li>Hostel allocation notice</li>
+              <li>Placement drive schedule</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Event Highlights</h3>
+            <div class="gallery">
+              <div class="thumb"><img src="https://source.unsplash.com/collection/1118912/800x600" alt="1"></div>
+              <div class="thumb"><img src="https://source.unsplash.com/collection/1118912/801x601" alt="2"></div>
+              <div class="thumb"><img src="https://source.unsplash.com/collection/1118912/802x602" alt="3"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FACULTY -->
+    <section id="faculty" style="margin-top:28px">
+      <h2 style="font-family:'Orbitron'">Faculty & Staff</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card"><h3>Dr. Kanhaiya Lal</h3><p class="muted">Principal In‑Charge — Mining Engineering</p></div>
+        <div class="card"><h3>Prof. S. Verma</h3><p class="muted">HOD — Computer Engineering</p></div>
+        <div class="card"><h3>Dr. A. Singh</h3><p class="muted">HOD — Food Technology</p></div>
+        <div class="card"><h3>Placement Officer</h3><p class="muted">Mr. R. Kumar</p></div>
+      </div>
+
+      <div style="margin-top:18px" class="card">
+        <h3>Faculty Profiles (Sample)</h3>
+        <table>
+          <thead><tr><th>Name</th><th>Department</th><th>Qualification</th></tr></thead>
+          <tbody>
+            <tr><td>Dr. K. Lal</td><td>Mining</td><td>Ph.D. Mining Eng.</td></tr>
+            <tr><td>Prof. S. Verma</td><td>Computer</td><td>M.Tech, OS</td></tr>
+            <tr><td>Dr. A. Singh</td><td>Food Tech</td><td>Ph.D. Food Sci.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" style="margin-top:28px">
+      <h2 style="font-family:'Orbitron'">Gallery</h2>
+      <div class="gallery" style="margin-top:12px">
+        <div class="thumb"><img src="https://source.unsplash.com/collection/190727/800x600" alt="campus1"></div>
+        <div class="thumb"><img src="https://source.unsplash.com/collection/190727/801x601" alt="campus2"></div>
+        <div class="thumb"><img src="https://source.unsplash.com/collection/190727/802x602" alt="lab"></div>
+        <div class="thumb"><img src="https://source.unsplash.com/collection/190727/803x603" alt="event"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px">
+      <h2 style="font-family:'Orbitron'">Contact & Location</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <div class="card">
+            <h3>Address</h3>
+            <p class="muted">Government Polytechnic Bhaga, BIT Sindri Campus, Motinagar, Dhanbad, Jharkhand - 828120</p>
+            <p class="muted">Phone: (0326) 2461733 • Email: <a href="mailto:gpbhaga@gmail.com" style="color:var(--accent1)">gpbhaga@gmail.com</a></p>
+            <div style="margin-top:12px">
+              <iframe src="https://www.google.com/maps?q=BIT+Sindri+Motinagar+Dhanbad&output=embed" style="width:100%;height:260px;border:0;border-radius:8px"></iframe>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Get In Touch</h3>
+            <form id="contactForm" onsubmit="handleContact(event)">
+              <input id="name" placeholder="Your name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;margin-bottom:8px">
+              <input id="email" type="email" placeholder="Email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;margin-bottom:8px">
+              <textarea id="msg" placeholder="Message" required style="width:100%;min-height:100px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;margin-bottom:8px"></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center"><button class="btn" type="submit">Send Message</button><button class="btn ghost" type="button" onclick="window.location.href='mailto:gpbhaga@gmail.com'">Email Direct</button></div>
+            </form>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>Office Hours</h3>
+            <p class="muted">Mon - Sat: 9:30 AM - 4:30 PM</p>
+            <h3 style="margin-top:12px">Emergency</h3>
+            <p class="muted">Hostel Warden: +91 70000 00001</p>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Follow Us</h3>
+            <p class="muted">Twitter / Facebook / Instagram (placeholders)</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Government Polytechnic Bhaga — Neon Nova theme</div>
+      <div class="muted">Designed for college showcase • Built with ❤️</div>
+    </footer>
+  </main>
+
+  <!-- Modal templates -->
+  <div id="modalRoot" style="display:none"></div>
+
+  <script>
+    // Particles background (lightweight)
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = innerWidth; let h = canvas.height = innerHeight;
+    window.addEventListener('resize',()=>{w=canvas.width=innerWidth;h=canvas.height=innerHeight;init();});
+    const opts={count:140,colors:['#78fff3','#7b7bff','#ff6bcb'],maxVel:0.7}; let particles=[];
+    function rand(min,max){return Math.random()*(max-min)+min}
+    function init(){particles=[];for(let i=0;i<opts.count;i++){particles.push({x:Math.random()*w,y:Math.random()*h,r:rand(0.6,2),vx:rand(-opts.maxVel,opts.maxVel),vy:rand(-opts.maxVel,opts.maxVel),col:opts.colors[i%opts.colors.length]})}}
+    init(); function step(){ctx.clearRect(0,0,w,h);for(let p of particles){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.fillStyle=p.col;ctx.globalAlpha=0.9;ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}requestAnimationFrame(step);}step();
+
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+
+    // Simple modal renderer
+    function openModal(id){const root=document.getElementById('modalRoot');root.style.display='block';root.innerHTML='';const modal=document.createElement('div');modal.className='modal';modal.innerHTML=`<div class='modal-card'><button style="float:right;background:transparent;border:none;color:var(--muted);font-weight:800;font-size:18px;" onclick="closeModal()">✕</button><h3 style='font-family:Orbitron'>Prospectus & Downloads</h3><p class='muted'>Use the links to download mandatory disclosure & prospectus PDFs (placeholders).</p><ul style='color:var(--muted)'><li><a href='https://www.gpbhaga.com/wp-content/uploads/2024/01/manadatory_disclosure_2023.pdf' target='_blank'>Mandatory Disclosure (PDF)</a></li><li><a href='https://www.gpbhaga.com/wp-content/uploads/2024/01/prospectus.pdf' target='_blank'>Prospectus (PDF)</a></li></ul><div style='text-align:right;margin-top:12px'><button class='btn' onclick='closeModal()'>Close</button></div></div>`;root.appendChild(modal);}function closeModal(){const root=document.getElementById('modalRoot');root.style.display='none';root.innerHTML=''}
+
+    // Quick apply handler (stores to localStorage as demo)
+    function handleApply(e){e.preventDefault();const name=document.getElementById('appName').value;const course=document.getElementById('appCourse').value;const apps=JSON.parse(localStorage.getItem('gp_applications')||'[]');apps.push({name,course,date:new Date().toISOString()});localStorage.setItem('gp_applications',JSON.stringify(apps));alert('Application received (demo). Admin will verify.');document.getElementById('applyForm').reset();}
+
+    // Contact form demo
+    function handleContact(e){e.preventDefault();const name=document.getElementById('name').value;const email=document.getElementById('email').value;const msg=document.getElementById('msg').value;const msgs=JSON.parse(localStorage.getItem('gp_messages')||'[]');msgs.push({name,email,msg,date:new Date().toISOString()});localStorage.setItem('gp_messages',JSON.stringify(msgs));alert('Thank you — message recorded (demo).');document.getElementById('contactForm').reset();}
+
+    // Event registration modal
+    function openModalByHtml(html){const root=document.getElementById('modalRoot');root.style.display='block';root.innerHTML='<div class="modal">'+html+'</div>'}
+    function openAdmin(e){e.preventDefault();const html=`<div class='modal-card'><button style="float:right;background:transparent;border:none;color:var(--muted);font-weight:800;font-size:18px;" onclick="closeModal()">✕</button><h3 style='font-family:Orbitron'>Admin Login (Demo)</h3><p class='muted'>This demo login does not authenticate. For production, integrate with backend auth.</p><form onsubmit="handleAdmin(event)"><input id='admUser' placeholder='username' required style='width:100%;padding:10px;margin-bottom:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit'><input id='admPass' placeholder='password' type='password' required style='width:100%;padding:10px;margin-bottom:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit'><div style='text-align:right'><button class='btn' type='submit'>Login</button></div></form></div>`;openModalByHtml(html)}
+    function handleAdmin(e){e.preventDefault();alert('Admin demo login — For real site integrate secure backend auth.');closeModal()}
+
+    // Event registration form
+    function openModalEventReg(){const html=`<div class='modal-card'><button style="float:right;background:transparent;border:none;color:var(--muted);font-weight:800;font-size:18px;" onclick="closeModal()">✕</button><h3 style='font-family:Orbitron'>Register for Tech & Mining Expo 2026</h3><form id='regForm' onsubmit='submitEventReg(event)'><input id='team' placeholder='Team / Student name' required style='width:100%;padding:10px;margin-bottom:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit'><input id='contact' placeholder='Contact number or email' required style='width:100%;padding:10px;margin-bottom:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);color:inherit'><div style='text-align:right'><button class='btn' type='submit'>Register</button></div></form></div>`;openModalByHtml(html)}
+    function openModal(id){ if(id==='eventReg') openModalEventReg(); else openModal(id); }
+    function submitEventReg(e){e.preventDefault();const team=document.getElementById('team').value;const contact=document.getElementById('contact').value;const regs=JSON.parse(localStorage.getItem('gp_events')||'[]');regs.push({team,contact,date:new Date().toISOString()});localStorage.setItem('gp_events',JSON.stringify(regs));alert('Team registered (demo). Admin will contact you.');closeModal();}
+
+    // expose a small helper
+    window.openModalEventReg=openModalEventReg;
+
+    // small helper to open event registration from buttons
+    document.querySelectorAll('[onclick="openModal(\'eventReg\')"]').forEach(btn=>btn.onclick=(e)=>{e.preventDefault();openModalEventReg()});
+
+  </script>
+</body>
+</html>
